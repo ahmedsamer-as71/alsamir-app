@@ -1,4 +1,4 @@
-/* ال سمير - service worker (offline shell) */
+/* ال سمير لطباعة الملابس - service worker (offline shell) */
 var CACHE = 'alsamir-mobile-v2';
 var SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './maskable-512.png'];
 
