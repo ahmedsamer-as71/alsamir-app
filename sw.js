@@ -1,5 +1,5 @@
 /* ال سمير لطباعة الملابس - service worker (offline shell) */
-var CACHE = 'alsamir-mobile-v5';
+var CACHE = 'alsamir-mobile-v6';
 var SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './maskable-512.png'];
 
 self.addEventListener('install', function (e) {
