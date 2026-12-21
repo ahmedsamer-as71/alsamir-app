@@ -1078,6 +1078,8 @@ function sheetParty(id, kind) {
 var draft = null;
 
 function newDraft(kind, id) {
+  if (kind === 'quotes') kind = 'quote';
+  if (['invoice', 'supply', 'proforma', 'quote'].indexOf(kind) < 0) kind = 'invoice';
   if (id) {
     var src = kind === 'proforma' ? proformaById(id) : kind === 'quote' ? quoteById(id) : docById(id);
     if (!src) return;
@@ -1349,10 +1351,13 @@ function docFormBody() {
 }
 
 function openDraftSheet() {
-  var kname = draft.kind === 'proforma' ? 'أمر تشغيل مبدئي' : draft.kind === 'invoice' ? 'فاتورة بيع' : draft.kind === 'quote' ? 'عرض سعر' : 'أمر توريد';
+  var KN = { proforma: 'أمر تشغيل مبدئي', invoice: 'فاتورة بيع', quote: 'عرض سعر', supply: 'أمر توريد' };
+  var KS = { proforma: 'save-proforma', invoice: 'save-doc', quote: 'save-quote', supply: 'save-doc' };
+  var KL = { proforma: 'حفظ أمر التشغيل', invoice: 'حفظ المستند', quote: 'حفظ عرض السعر', supply: 'حفظ المستند' };
+  var kname = KN[draft.kind] || 'فاتورة بيع';
   var title = (draft.id ? 'تعديل ' : '') + kname + ' #' + draft.no;
-  var saveAct = draft.kind === 'proforma' ? 'save-proforma' : draft.kind === 'quote' ? 'save-quote' : 'save-doc';
-  var saveLbl = draft.kind === 'proforma' ? 'حفظ أمر التشغيل' : draft.kind === 'quote' ? 'حفظ عرض السعر' : 'حفظ المستند';
+  var saveAct = KS[draft.kind] || 'save-doc';
+  var saveLbl = KL[draft.kind] || 'حفظ المستند';
   openSheet(title, docFormBody(), '<button class="btn block" data-act="' + saveAct + '">' + saveLbl + '</button>');
   updateDocTotals();
 }
@@ -5560,7 +5565,7 @@ function bind() {
   });
 
   $('#fab').addEventListener('click', function () {
-    if (ui.screen === 'docs') sheetDoc(null, ui.docTab);
+    if (ui.screen === 'docs') sheetDoc(null, ui.docTab === 'quotes' ? 'quote' : ui.docTab);
     else if (ui.screen === 'store') sheetMaterial(null);
     else if (ui.screen === 'accounts') sheetParty(null, ui.accTab);
     else sheetNewMenu();
