@@ -1362,6 +1362,16 @@ function openDraftSheet() {
   updateDocTotals();
 }
 function sheetDoc(id, kind, partyId) {
+  /* 21-12-2026: «تعديل» كان بيفتح المستند كفاتورة بيع مهما كان نوعه، فأمر التوريد
+     كان بيتفتح على قايمة العملاء ويحفظ — دلوقتي النوع بيتقرا من المستند نفسه. */
+  if (id && !kind) {
+    var k0 = docById(id) || proformaById(id);
+    if (k0 && k0.kind) kind = k0.kind;
+  }
+  if (id) {
+    var chk = kind === 'proforma' ? proformaById(id) : docById(id);
+    if (!chk) { toast('المستند مش موجود'); return; }
+  }
   newDraft(kind, id);
   if (partyId && !draft.id) draft.partyId = partyId;
   openDraftSheet();
@@ -4777,7 +4787,7 @@ function handleAct(act, ds) {
       if (ds.ref === 'voucher') sheetVoucherDetail(ds.id);
       else if (ds.ref === 'expense') sheetExpense(ds.id);
       break;
-    case 'edit-doc': sheetDoc(ds.id); break;
+    case 'edit-doc': sheetDoc(ds.id, ds.kind || ''); break;
     case 'edit-party': sheetParty(ds.id); break;
     case 'edit-voucher': sheetVoucher(ds.id); break;
     case 'edit-item': sheetItem(ds.id); break;
